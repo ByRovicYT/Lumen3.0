@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var speed : float = 60.0
 @export var patrol_distance : float = 100.0
 @export var chase_distance : float = 250.0
+@export var enemy_texture : Texture2D
 
 var start_pos : Vector2
 var target_pos : Vector2
@@ -21,10 +22,15 @@ var float_timer : float = 0.0
 var last_pos : Vector2
 var stuck_timer : float = 0.0
 
+var wall_pass_timer : float = 0.0
+
 func _ready():
 	start_pos = global_position
 	last_pos = global_position
 	target_pos = start_pos + Vector2(patrol_distance, 0)
+	
+	if enemy_texture and sprite:
+		sprite.texture = enemy_texture
 	
 	# Wait one frame so player group is populated
 	await get_tree().process_frame
@@ -54,6 +60,12 @@ func _process(delta):
 		else:
 			sprite.modulate = Color(1, 0.3, 0.2, 1)
 
+	if wall_pass_timer > 0:
+		wall_pass_timer -= delta
+		if wall_pass_timer <= 0:
+			wall_pass_timer = 0
+			set_collision_mask_value(1, true)
+
 func _physics_process(delta):
 	if not GameManager.game_active:
 		return
@@ -62,7 +74,7 @@ func _physics_process(delta):
 	var current_speed = speed
 	
 	# Chase player if close enough
-	if player_ref and is_instance_valid(player_ref) and global_position.distance_to(player_ref.global_position) < chase_distance:
+	if player_ref and is_instance_valid(player_ref) and not GameManager.time_frozen and global_position.distance_to(player_ref.global_position) < chase_distance:
 		direction = (player_ref.global_position - global_position).normalized()
 		current_speed = speed * chase_speed_mult
 		is_chasing = true
@@ -96,3 +108,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):
 		if body.has_method("die"):
 			body.die()
+
+func activate_wall_pass(duration: float):
+	wall_pass_timer = duration
+	set_collision_mask_value(1, false)

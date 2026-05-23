@@ -9,12 +9,13 @@ var max_time : float = 45.0
 var current_time : float = 45.0
 var game_active : bool = true
 var current_level : int = 1
+var time_frozen : bool = false
 
 func _ready():
 	print("--- GameManager Inicializado ---")
 
 func _process(delta):
-	if game_active and current_time > 0:
+	if game_active and current_time > 0 and not time_frozen:
 		current_time -= delta
 		time_changed.emit(current_time)
 		if current_time <= 0:

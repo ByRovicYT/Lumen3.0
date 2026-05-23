@@ -1,8 +1,8 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://bbtq1y3hxc7sm"]
 
-[ext_resource type="Script" path="res://_Project/Scripts/scr_Enemy.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://_Project/Art/Player.png" id="2_tex"]
-[ext_resource type="Shader" path="res://_Project/Art/shd_TransparencyFix.gdshader" id="3_shader"]
+[ext_resource type="Script" uid="uid://81qtdf1chkyf" path="res://_Project/Scripts/scr_Enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c2wldb82clmuf" path="res://_Project/Art/Enemy1.png" id="3_1qfmp"]
+[ext_resource type="Shader" uid="uid://cp4ix4dw4ikcs" path="res://_Project/Art/shd_TransparencyFix.gdshader" id="3_shader"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_Enemy"]
 shader = ExtResource("3_shader")
@@ -23,29 +23,28 @@ radius = 25.0
 [sub_resource type="CircleShape2D" id="DamageArea"]
 radius = 28.0
 
-[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=1218331977 groups=["enemy"]]
 script = ExtResource("1_script")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-material = SubResource("ShaderMaterial_Enemy")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1266761464]
 modulate = Color(1, 0.3, 0.2, 1)
+material = SubResource("ShaderMaterial_Enemy")
 scale = Vector2(0.22, 0.22)
-texture = ExtResource("2_tex")
-region_enabled = true
-region_rect = Rect2(690, 0, 345, 384)
+texture = ExtResource("3_1qfmp")
+region_enabled = false
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=571852091]
 color = Color(1, 0.15, 0.05, 1)
 energy = 1.8
 texture = SubResource("EnemyLightTex")
 texture_scale = 2.5
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1575239514]
 shape = SubResource("BodyCollision")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1908359997]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1524341727]
 shape = SubResource("DamageArea")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

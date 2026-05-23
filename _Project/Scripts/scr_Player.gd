@@ -13,6 +13,7 @@ const FRICTION = 1200.0
 @onready var time_label = $UI_Mobile/HUD/TimeLabel
 @onready var game_over_panel = $UI_Mobile/GameOver
 @onready var btn_restart = $UI_Mobile/GameOver/BtnRestart
+@onready var btn_pause = $UI_Mobile/HUD/PauseButton
 
 # Referencia al joystick
 @onready var joystick = $UI_Mobile/VirtualJoystick
@@ -20,11 +21,15 @@ const FRICTION = 1200.0
 var blinking_timer : float = 0.0
 var is_dead : bool = false
 
+var wall_pass_timer : float = 0.0
+var wall_pass_label : Label = null
+
 func _ready():
 	add_to_group("player")
 	GameManager.light_out.connect(_on_light_out)
 	GameManager.score_changed.connect(_on_score_changed)
 	btn_restart.pressed.connect(_on_btn_restart_pressed)
+	btn_pause.pressed.connect(_on_btn_pause_pressed)
 	
 	# Inicializar UI
 	_on_score_changed(GameManager.score)
@@ -104,6 +109,18 @@ func _process(delta):
 	else:
 		light.energy = 1.5
 		time_label.modulate = Color.WHITE
+		
+	if wall_pass_timer > 0:
+		wall_pass_timer -= delta
+		if wall_pass_timer <= 0:
+			wall_pass_timer = 0
+			set_collision_mask_value(1, true)
+			if wall_pass_label:
+				wall_pass_label.queue_free()
+				wall_pass_label = null
+		else:
+			if wall_pass_label:
+				wall_pass_label.text = "Muros: " + str(int(ceil(wall_pass_timer))) + "s"
 
 func _physics_process(delta):
 	if not GameManager.game_active:
@@ -173,8 +190,59 @@ func _show_game_over(reason: String):
 	tween.tween_callback(func(): game_over_panel.visible = true)
 
 func _on_btn_restart_pressed():
+	get_tree().paused = false # Ensure game is unpaused on restart
 	GameManager.reset_game()
 	get_tree().reload_current_scene()
 
+func _on_btn_pause_pressed():
+	if is_dead:
+		return
+	
+	get_tree().paused = !get_tree().paused
+	
+	if get_tree().paused:
+		btn_pause.text = ">"
+	else:
+		btn_pause.text = "||"
+
 func _on_score_changed(new_score):
 	score_label.text = "Puntos: " + str(new_score)
+
+func show_message(msg_text: String):
+	var msg_canvas = CanvasLayer.new()
+	msg_canvas.layer = 50
+	add_child(msg_canvas)
+	
+	var label = Label.new()
+	label.text = msg_text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.size = Vector2(get_viewport_rect().size.x - 100, 200)
+	label.position = Vector2(50, get_viewport_rect().size.y / 2.0 - 100)
+	label.autowrap_mode = 3 # TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_color_override("font_color", Color(0.9, 0.4, 1.0, 1))
+	label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 1))
+	label.add_theme_constant_override("outline_size", 6)
+	label.modulate.a = 0.0
+	msg_canvas.add_child(label)
+	
+	var tween = create_tween()
+	tween.tween_property(label, "modulate:a", 1.0, 0.5)
+	tween.tween_interval(3.5)
+	tween.tween_property(label, "modulate:a", 0.0, 0.5)
+	tween.tween_callback(func(): msg_canvas.queue_free())
+
+func activate_wall_pass(duration: float):
+	wall_pass_timer = duration
+	set_collision_mask_value(1, false)
+	
+	if not wall_pass_label:
+		wall_pass_label = Label.new()
+		wall_pass_label.set("theme_override_fonts/font", score_label.get("theme_override_fonts/font"))
+		wall_pass_label.add_theme_font_size_override("font_size", 24)
+		wall_pass_label.add_theme_color_override("font_color", Color(0.3, 1.0, 0.5))
+		wall_pass_label.add_theme_color_override("font_outline_color", Color(0, 0, 0))
+		wall_pass_label.add_theme_constant_override("outline_size", 4)
+		wall_pass_label.position = Vector2(30, 60)
+		$UI_Mobile/HUD.add_child(wall_pass_label)

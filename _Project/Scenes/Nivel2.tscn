@@ -1,106 +1,167 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene format=3 uid="uid://dh4cgby7qou37"]
 
-[ext_resource type="Texture2D" path="res://_Project/Art/Background_Lvl1.jpeg" id="1_bg"]
-[ext_resource type="PackedScene" path="res://_Project/Scenes/Player.tscn" id="2_player"]
+[ext_resource type="Texture2D" uid="uid://bmg7mayyjyhgj" path="res://_Project/Art/Backgroundlvl2.png" id="1_yie4l"]
+[ext_resource type="PackedScene" uid="uid://d0ux18383pkn4" path="res://_Project/Scenes/Player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://_Project/Scenes/Collectible.tscn" id="3_potion"]
-[ext_resource type="PackedScene" path="res://_Project/Scenes/Enemy.tscn" id="4_enemy"]
+[ext_resource type="PackedScene" uid="uid://bbtq1y3hxc7sm" path="res://_Project/Scenes/Enemy.tscn" id="4_enemy"]
 [ext_resource type="PackedScene" path="res://_Project/Scenes/Goal.tscn" id="5_goal"]
+[ext_resource type="Texture2D" uid="uid://c2wldb82clmuf" path="res://_Project/Art/Enemy1.png" id="6_e1"]
+[ext_resource type="Texture2D" uid="uid://dlkcesaqu6gqq" path="res://_Project/Art/Enemy2.png" id="7_e2"]
+[ext_resource type="Texture2D" uid="uid://tnekn3dkac78" path="res://_Project/Art/Enemy3.png" id="8_e3"]
 
 [sub_resource type="RectangleShape2D" id="Wall_H"]
-size = Vector2(1300, 50)
+size = Vector2(1051, 28)
 
 [sub_resource type="RectangleShape2D" id="Wall_V"]
-size = Vector2(50, 1300)
-
-[sub_resource type="RectangleShape2D" id="IH1"]
-size = Vector2(400, 35)
+size = Vector2(50, 1065)
 
 [sub_resource type="RectangleShape2D" id="IH2"]
-size = Vector2(300, 35)
-
-[sub_resource type="RectangleShape2D" id="IV1"]
-size = Vector2(35, 400)
+size = Vector2(393, 56)
 
 [sub_resource type="RectangleShape2D" id="IV2"]
-size = Vector2(35, 300)
+size = Vector2(331, 247)
 
 [sub_resource type="RectangleShape2D" id="IH3"]
-size = Vector2(350, 35)
+size = Vector2(56, 73)
 
-[node name="Nivel2" type="Node2D"]
+[node name="Nivel2" type="Node2D" unique_id=1030028046]
 
-[node name="CanvasModulate" type="CanvasModulate" parent="."]
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=583917961]
 color = Color(0.06, 0.09, 0.06, 1)
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Sprite2D" parent="." unique_id=557602547]
 modulate = Color(0.6, 0.9, 0.65, 1)
-texture = ExtResource("1_bg")
+position = Vector2(1.0000076, 0)
+scale = Vector2(1.2402344, 1)
+texture = ExtResource("1_yie4l")
 
-[node name="Muros" type="StaticBody2D" parent="."]
+[node name="Muros" type="StaticBody2D" parent="." unique_id=1914817212]
 
-[node name="Top" type="CollisionShape2D" parent="Muros"]
-position = Vector2(0, -610)
+[node name="Top" type="CollisionShape2D" parent="Muros" unique_id=1621402452]
+position = Vector2(2.5, -436)
 shape = SubResource("Wall_H")
 
-[node name="Bottom" type="CollisionShape2D" parent="Muros"]
-position = Vector2(0, 610)
-shape = SubResource("Wall_H")
-
-[node name="Left" type="CollisionShape2D" parent="Muros"]
-position = Vector2(-610, 0)
+[node name="Left" type="CollisionShape2D" parent="Muros" unique_id=1424819217]
+position = Vector2(-552, 8)
 shape = SubResource("Wall_V")
 
-[node name="Right" type="CollisionShape2D" parent="Muros"]
-position = Vector2(610, 0)
+[node name="Right" type="CollisionShape2D" parent="Muros" unique_id=1446478795]
+position = Vector2(558, -110.5)
 shape = SubResource("Wall_V")
 
-[node name="MH1" type="CollisionShape2D" parent="Muros"]
-position = Vector2(-150, -300)
-shape = SubResource("IH1")
-
-[node name="MV1" type="CollisionShape2D" parent="Muros"]
-position = Vector2(250, -200)
-shape = SubResource("IV1")
-
-[node name="MH2" type="CollisionShape2D" parent="Muros"]
-position = Vector2(0, 100)
+[node name="MH2" type="CollisionShape2D" parent="Muros" unique_id=532393304]
+position = Vector2(-61.5, 293)
 shape = SubResource("IH2")
 
-[node name="MV2" type="CollisionShape2D" parent="Muros"]
-position = Vector2(-300, 200)
+[node name="MV2" type="CollisionShape2D" parent="Muros" unique_id=743812524]
+position = Vector2(-360.5, 387.5)
 shape = SubResource("IV2")
 
-[node name="MH3" type="CollisionShape2D" parent="Muros"]
-position = Vector2(200, 380)
+[node name="MH3" type="CollisionShape2D" parent="Muros" unique_id=1255982558]
+position = Vector2(128.75, 417)
 shape = SubResource("IH3")
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
-position = Vector2(-450, -450)
+[node name="MH4" type="CollisionShape2D" parent="Muros" unique_id=826679545]
+position = Vector2(563, 457.5)
+shape = SubResource("IH3")
 
-[node name="Collectible1" parent="." instance=ExtResource("3_potion")]
-position = Vector2(-400, 0)
+[node name="ColorRect" type="ColorRect" parent="Muros/MH4" unique_id=1331436403]
+offset_left = -28.0
+offset_top = -36.5
+offset_right = 28.0
+offset_bottom = 36.5
+color = Color(0.3, 0.4, 0.2, 1)
 
-[node name="Collectible2" parent="." instance=ExtResource("3_potion")]
-position = Vector2(100, -450)
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="Muros" unique_id=863787559]
+polygon = PackedVector2Array(524, 216, 468, 218, 468, 320, 462, 319, 460, 218, 330, 216, 330, 165, 205, 164, 204, 213, 197, 212, 196, 160, 337, 159, 336, 210, 522, 210)
 
-[node name="Collectible3" parent="." instance=ExtResource("3_potion")]
-position = Vector2(430, 300)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Muros" unique_id=1584630410]
+polygon = PackedVector2Array(401, 363, 402, 265, 328, 265, 328, 316, 197, 318, 197, 368, -135, 370, -133, 378, 401, 376)
 
-[node name="Collectible4" parent="." instance=ExtResource("3_potion")]
-position = Vector2(-200, 400)
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="Muros" unique_id=1258997329]
+polygon = PackedVector2Array(136, 270, 269, 270, 269, 211, 261, 211, 261, 263, 138, 264, 138, 212, 73, 211, 72, 158, -127, 158, -127, 107, -199, 106, -199, 264, -325, 263, -325, 212, -333, 215, -334, 259, -390, 260, -390, 113, -334, 112, -333, 159, -325, 159, -326, 105, -400, 104, -400, 154, -465, 155, -465, 162, -400, 162, -402, 271, -61, 271, -59, 210, -189, 209, -191, 114, -139, 115, -139, 170, -7, 167, -6, 272)
 
-[node name="Enemy1" parent="." instance=ExtResource("4_enemy")]
-position = Vector2(-100, -100)
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="Muros" unique_id=1938116663]
+polygon = PackedVector2Array(395, 157, 457, 157, 458, 111, 138, 111, 138, 162, 131, 163, 129, 111, -68, 110, -70, 58, -200, 57, -201, -102, -324, -101, -324, 1, -398, 3, -398, -162, -205, -164, -201, -269, -4, -272, -3, -367, 5, -366, 4, -263, -191, -262, -192, -157, -390, -155, -390, -4, -330, -5, -332, -107, -197, -107, -194, -96, -192, 49, -63, 52, -63, 103, 37, 103, 467, 104, 467, 165, 395, 165)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="Muros" unique_id=31428309]
+polygon = PackedVector2Array(-261, -56, -258, 215, -265, 215, -269, 59, -457, 60, -456, 108, -524, 109, -524, 103, -462, 101, -463, 53, -268, 51, -266, -57)
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="Muros" unique_id=1965862334]
+polygon = PackedVector2Array(329, -210, 458, -208, 459, -111, 401, -111, 402, -161, 394, -161, 395, -110, 337, -111, 337, -161, 328, -161, 329, -3, 263, -3, 263, 56, 468, 56, 468, -54, 338, -55, 337, -103, 468, -103, 468, -216, 329, -216)
+
+[node name="CollisionPolygon2D7" type="CollisionPolygon2D" parent="Muros" unique_id=385789235]
+polygon = PackedVector2Array(466, -421, 467, -263, 63, -264, 65, -322, 195, -323, 196, -421, 205, -421, 204, -314, 73, -314, 74, -270, 326, -270, 327, -322, 457, -322, 457, -367, 268, -367, 267, -316, 260, -316, 262, -376, 458, -375, 457, -421)
+
+[node name="CollisionPolygon2D8" type="CollisionPolygon2D" parent="Muros" unique_id=1211599734]
+polygon = PackedVector2Array(-466, 3, -397, 3, -399, -211, -259, -208, -259, -315, -60, -316, -60, -370, -59, -376, -465, -375, -465, -367, -400, -368, -397, -263, -390, -266, -391, -367, -69, -369, -68, -324, -265, -323, -266, -216, -325, -216, -324, -320, -333, -320, -333, -217, -458, -216, -458, -321, -466, -320)
+
+[node name="CollisionPolygon2D9" type="CollisionPolygon2D" parent="Muros" unique_id=1718724282]
+polygon = PackedVector2Array(-3, -374, 135, -374, 135, -369, -3, -369)
+
+[node name="CollisionPolygon2D10" type="CollisionPolygon2D" parent="Muros" unique_id=583060683]
+polygon = PackedVector2Array(194, -107, 203, -107, 204, -217, -133, -217, -134, -158, -127, -158, -126, -208, 194, -209)
+
+[node name="CollisionPolygon2D11" type="CollisionPolygon2D" parent="Muros" unique_id=721782184]
+polygon = PackedVector2Array(260, -217, 269, -217, 269, -50, 205, -49, 203, 2, 195, 0, 198, -55, 261, -55)
+
+[node name="CollisionPolygon2D12" type="CollisionPolygon2D" parent="Muros" unique_id=1517354095]
+polygon = PackedVector2Array(-135, 5, -126, 3, -126, -100, -63, -102, -60, -155, 129, -156, 129, -111, 65, -110, 67, -101, 138, -102, 137, -163, -68, -163, -67, -109, -134, -108)
+
+[node name="CollisionPolygon2D13" type="CollisionPolygon2D" parent="Muros" unique_id=1453534435]
+polygon = PackedVector2Array(194, 102, 203, 101, 203, 51, 138, 50, 136, -2, 72, -3, 71, -55, 63, -55, 64, 4, 130, 4, 130, 57, 194, 58)
+
+[node name="Player" parent="." unique_id=1803432437 instance=ExtResource("2_player")]
+position = Vector2(439, 301)
+scale = Vector2(0.5, 0.5)
+
+[node name="Collectible1" parent="." unique_id=1222672808 instance=ExtResource("3_potion")]
+position = Vector2(365, 181)
+
+[node name="Collectible8" parent="." unique_id=793280981 instance=ExtResource("3_potion")]
+position = Vector2(229, -234)
+
+[node name="Collectible7" parent="." unique_id=1077176183 instance=ExtResource("3_potion")]
+modulate = Color(1, 0, 0, 1)
+position = Vector2(-9, -39)
+custom_message = "ATRAVIESA LOS MUROS! CUIDADO CON LOS FANTASMAS"
+grants_wall_pass = true
+
+[node name="Collectible5" parent="." unique_id=1302121919 instance=ExtResource("3_potion")]
+position = Vector2(-66, -239)
+
+[node name="Collectible6" parent="." unique_id=23244480 instance=ExtResource("3_potion")]
+position = Vector2(-145, -399)
+
+[node name="Collectible2" parent="." unique_id=704337066 instance=ExtResource("3_potion")]
+position = Vector2(501, -79)
+
+[node name="Collectible3" parent="." unique_id=273560987 instance=ExtResource("3_potion")]
+position = Vector2(-167, 84)
+
+[node name="Collectible4" parent="." unique_id=1020548757 instance=ExtResource("3_potion")]
+position = Vector2(67, 348)
+
+[node name="Enemy1" parent="." unique_id=1182328235 instance=ExtResource("4_enemy")]
+position = Vector2(-167, 351)
 speed = 70.0
 patrol_distance = 200.0
-chase_distance = 250.0
+enemy_texture = ExtResource("8_e3")
 
-[node name="Enemy2" parent="." instance=ExtResource("4_enemy")]
-position = Vector2(350, 200)
+[node name="Enemy2" parent="." unique_id=251617050 instance=ExtResource("4_enemy")]
+position = Vector2(-489, -393)
 speed = 85.0
 patrol_distance = 180.0
 chase_distance = 280.0
+enemy_texture = ExtResource("7_e2")
 
-[node name="Goal" parent="." instance=ExtResource("5_goal")]
-position = Vector2(450, 450)
+[node name="Enemy4" parent="." unique_id=95754676 instance=ExtResource("4_enemy")]
+position = Vector2(-360, -127)
+speed = 80.0
+patrol_distance = 200.0
+chase_distance = 270.0
+enemy_texture = ExtResource("6_e1")
+
+[node name="Goal" parent="." unique_id=499675795 instance=ExtResource("5_goal")]
+position = Vector2(-511, -52)
 next_scene = "res://_Project/Scenes/Nivel3.tscn"

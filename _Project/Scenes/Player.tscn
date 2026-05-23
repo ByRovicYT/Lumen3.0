@@ -1,50 +1,29 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene format=3 uid="uid://d0ux18383pkn4"]
 
-[ext_resource type="Script" path="res://_Project/Scripts/scr_Player.gd" id="1_eoir5"]
-[ext_resource type="Texture2D" path="res://_Project/Art/Player.png" id="2_f4el3"]
-[ext_resource type="Script" path="res://_Project/Scripts/scr_Joystick.gd" id="3_f4el3"]
-[ext_resource type="Shader" path="res://_Project/Art/shd_TransparencyFix.gdshader" id="4_shader"]
-[ext_resource type="FontFile" path="res://_Project/Art/fonts/Minecraft.ttf" id="5_font"]
+[ext_resource type="Script" uid="uid://be84mhxeg5p1h" path="res://_Project/Scripts/scr_Player.gd" id="1_eoir5"]
+[ext_resource type="Script" uid="uid://b5n81schhq4wt" path="res://_Project/Scripts/scr_Joystick.gd" id="3_f4el3"]
+[ext_resource type="Texture2D" uid="uid://dhtv001tj77mm" path="res://_Project/Art/abajo1.png" id="3_im5rc"]
+[ext_resource type="Texture2D" uid="uid://dex7o8as647gs" path="res://_Project/Art/izq1.png" id="4_rvjah"]
+[ext_resource type="Shader" uid="uid://cp4ix4dw4ikcs" path="res://_Project/Art/shd_TransparencyFix.gdshader" id="4_shader"]
+[ext_resource type="Texture2D" uid="uid://duk2idp8r1a24" path="res://_Project/Art/abajo2.png" id="4_yc68m"]
+[ext_resource type="FontFile" uid="uid://dbhjfaceagtm" path="res://_Project/Art/fonts/Minecraft.ttf" id="5_font"]
+[ext_resource type="Texture2D" uid="uid://b0uux7jqmoiis" path="res://_Project/Art/izq2.png" id="5_xv7l1"]
+[ext_resource type="Texture2D" uid="uid://13wg5gxyis4k" path="res://_Project/Art/dere1.png" id="6_idkgk"]
+[ext_resource type="Texture2D" uid="uid://blwjmhhbqgrh6" path="res://_Project/Art/dere2.png" id="7_im5rc"]
+[ext_resource type="Texture2D" uid="uid://u4jo6afoufhh" path="res://_Project/Art/Arriba1.png" id="9_c5smx"]
+[ext_resource type="Texture2D" uid="uid://d2wkxny0oqxa2" path="res://_Project/Art/Arriba2.png" id="10_8rakh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
 shader = ExtResource("4_shader")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1"]
-atlas = ExtResource("2_f4el3")
-region = Rect2(690, 0, 345, 384)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2"]
-atlas = ExtResource("2_f4el3")
-region = Rect2(1035, 0, 345, 384)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3"]
-atlas = ExtResource("2_f4el3")
-region = Rect2(0, 384, 345, 384)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4"]
-atlas = ExtResource("2_f4el3")
-region = Rect2(345, 384, 345, 384)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5"]
-atlas = ExtResource("2_f4el3")
-region = Rect2(1035, 384, 345, 384)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6"]
-atlas = ExtResource("2_f4el3")
-region = Rect2(0, 0, 345, 384)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7"]
-atlas = ExtResource("2_f4el3")
-region = Rect2(345, 0, 345, 384)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_im5rc"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1")
+"texture": ExtResource("3_im5rc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2")
+"texture": ExtResource("4_yc68m")
 }],
 "loop": true,
 "name": &"down",
@@ -52,10 +31,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3")
+"texture": ExtResource("4_rvjah")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_4")
+"texture": ExtResource("5_xv7l1")
 }],
 "loop": true,
 "name": &"left",
@@ -63,10 +42,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3")
+"texture": ExtResource("6_idkgk")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5")
+"texture": ExtResource("7_im5rc")
 }],
 "loop": true,
 "name": &"right",
@@ -74,10 +53,10 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6")
+"texture": ExtResource("9_c5smx")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7")
+"texture": ExtResource("10_8rakh")
 }],
 "loop": true,
 "name": &"up",
@@ -85,7 +64,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yc68m"]
-size = Vector2(40, 60)
+size = Vector2(75.00006, 65.000046)
 
 [sub_resource type="Gradient" id="Gradient_c5smx"]
 colors = PackedColorArray(1, 0.9, 0.4, 1, 0, 0, 0, 0)
@@ -97,19 +76,22 @@ height = 512
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=150771955]
+position = Vector2(3, 0)
+scale = Vector2(0.8, 0.8)
+safe_margin = 0.5
 script = ExtResource("1_eoir5")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1720006629]
 material = SubResource("ShaderMaterial_1")
-scale = Vector2(0.3, 0.3)
+position = Vector2(-19.150002, 23.8875)
+scale = Vector2(0.1984639, 0.20059414)
 sprite_frames = SubResource("SpriteFrames_im5rc")
 animation = &"up"
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=658936745]
 amount = 15
 lifetime = 0.8
-local_coords = false
 emission_shape = 1
 emission_sphere_radius = 10.0
 gravity = Vector2(0, -10)
@@ -117,21 +99,25 @@ scale_amount_min = 2.0
 scale_amount_max = 6.0
 color = Color(1, 1, 0.4, 0.8)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=326851314]
+position = Vector2(-17.499994, 23.749996)
+scale = Vector2(0.99999917, 0.99999917)
 shape = SubResource("RectangleShape2D_yc68m")
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1060674288]
+position = Vector2(-18.749998, 27.499998)
 energy = 1.5
 texture = SubResource("GradientTexture2D_8rakh")
 texture_scale = 1.5
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1320097023]
+position = Vector2(24, -2)
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 
-[node name="UI_Mobile" type="CanvasLayer" parent="."]
+[node name="UI_Mobile" type="CanvasLayer" parent="." unique_id=1672866771]
 
-[node name="HUD" type="Control" parent="UI_Mobile"]
+[node name="HUD" type="Control" parent="UI_Mobile" unique_id=1760103963]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -140,7 +126,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="ScoreLabel" type="Label" parent="UI_Mobile/HUD"]
+[node name="ScoreLabel" type="Label" parent="UI_Mobile/HUD" unique_id=973607876]
 layout_mode = 0
 offset_left = 30.0
 offset_top = 30.0
@@ -152,7 +138,7 @@ theme_override_fonts/font = ExtResource("5_font")
 theme_override_font_sizes/font_size = 24
 text = "Puntos: 0"
 
-[node name="TimeLabel" type="Label" parent="UI_Mobile/HUD"]
+[node name="TimeLabel" type="Label" parent="UI_Mobile/HUD" unique_id=1034166682]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -169,7 +155,21 @@ theme_override_font_sizes/font_size = 24
 text = "Luz: 60s"
 horizontal_alignment = 2
 
-[node name="GameOver" type="Control" parent="UI_Mobile"]
+[node name="PauseButton" type="Button" parent="UI_Mobile/HUD" unique_id=745672834]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.0
+offset_top = 20.0
+offset_right = 25.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 20
+text = "||"
+
+[node name="GameOver" type="Control" parent="UI_Mobile" unique_id=1506295146]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -178,7 +178,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="UI_Mobile/GameOver"]
+[node name="ColorRect" type="ColorRect" parent="UI_Mobile/GameOver" unique_id=1452177756]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -187,7 +187,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.705882)
 
-[node name="Label" type="Label" parent="UI_Mobile/GameOver"]
+[node name="Label" type="Label" parent="UI_Mobile/GameOver" unique_id=359067282]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -206,7 +206,7 @@ theme_override_font_sizes/font_size = 64
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="BtnRestart" type="Button" parent="UI_Mobile/GameOver"]
+[node name="BtnRestart" type="Button" parent="UI_Mobile/GameOver" unique_id=1383590960]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -223,7 +223,7 @@ theme_override_fonts/font = ExtResource("5_font")
 theme_override_font_sizes/font_size = 24
 text = "REINTENTAR"
 
-[node name="VirtualJoystick" type="Control" parent="UI_Mobile"]
+[node name="VirtualJoystick" type="Control" parent="UI_Mobile" unique_id=1414678520]
 layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
@@ -235,7 +235,7 @@ offset_bottom = -50.0
 grow_vertical = 0
 script = ExtResource("3_f4el3")
 
-[node name="Base" type="ColorRect" parent="UI_Mobile/VirtualJoystick"]
+[node name="Base" type="ColorRect" parent="UI_Mobile/VirtualJoystick" unique_id=623434060]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -244,7 +244,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0.156863)
 
-[node name="Knob" type="ColorRect" parent="UI_Mobile/VirtualJoystick"]
+[node name="Knob" type="ColorRect" parent="UI_Mobile/VirtualJoystick" unique_id=1594685012]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
